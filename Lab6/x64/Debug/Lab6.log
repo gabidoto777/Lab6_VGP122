@@ -1,0 +1,4 @@
+﻿  Header.cpp
+  Main.cpp
+C:\Users\Gabidoto\Desktop\Lab6\Lab6\Main.cpp(2,10): error C1083: Cannot open include file: 'Rational.h': No such file or directory
+  Generating Code...
