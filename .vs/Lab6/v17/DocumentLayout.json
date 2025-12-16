@@ -3,10 +3,6 @@
   "WorkspaceRootPath": "C:\\Users\\Gabidoto\\Desktop\\Lab6\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{6D6518CC-A295-46BF-99E5-28438C9CC481}|Lab6\\Lab6.vcxproj|C:\\Users\\Gabidoto\\Desktop\\Lab6\\Lab6\\Main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{6D6518CC-A295-46BF-99E5-28438C9CC481}|Lab6\\Lab6.vcxproj|solutionrelative:Lab6\\Main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{6D6518CC-A295-46BF-99E5-28438C9CC481}|Lab6\\Lab6.vcxproj|C:\\Users\\Gabidoto\\Desktop\\Lab6\\Lab6\\Header.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{6D6518CC-A295-46BF-99E5-28438C9CC481}|Lab6\\Lab6.vcxproj|solutionrelative:Lab6\\Header.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
@@ -23,25 +19,12 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Main.cpp",
-              "DocumentMoniker": "C:\\Users\\Gabidoto\\Desktop\\Lab6\\Lab6\\Main.cpp",
-              "RelativeDocumentMoniker": "Lab6\\Main.cpp",
-              "ToolTip": "C:\\Users\\Gabidoto\\Desktop\\Lab6\\Lab6\\Main.cpp",
-              "RelativeToolTip": "Lab6\\Main.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-12-12T00:00:37.811Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
               "Title": "Header.cpp",
               "DocumentMoniker": "C:\\Users\\Gabidoto\\Desktop\\Lab6\\Lab6\\Header.cpp",
               "RelativeDocumentMoniker": "Lab6\\Header.cpp",
               "ToolTip": "C:\\Users\\Gabidoto\\Desktop\\Lab6\\Lab6\\Header.cpp",
               "RelativeToolTip": "Lab6\\Header.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADsAAAAuAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-12-08T22:18:25.152Z",
               "EditorCaption": ""

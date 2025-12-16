@@ -1,25 +1,41 @@
 #pragma once
-#include <stdexcept>
 
-// Template class: T is usually an integer type (int, long long, etc.)
+#include <iostream>
+#include <numeric>
+#include <stdexcept>
+#include <iostream>
+
+// T is usually an integer type: int, long long, etc.
 template<typename T = int>
 class Rational
 {
 public:
-    Rational(T num = 0, T den = 1)
-        : num_(num), den_(den)
+
+    //Constructors
+    Rational() : num_(0), den_(1) {}
+
+    Rational(T num, T den = 1)
     {
-        if (den_ == 0) {
+        if (den == 0)
             throw std::invalid_argument("Denominator cannot be zero.");
+
+        // Keep denominator positive (move sign to numerator)
+        if (den < 0) {
+            num = -num;
+            den = -den;
         }
 
-        normalize();
+        // Reduce / simplify
+        T g = std::gcd(num, den);
+        num_ = num / g;
+        den_ = den / g;
     }
 
-    T numerator()  const { return num_; }
+    //Getters
+    T numerator() const { return num_; }
     T denominator() const { return den_; }
 
-    // a/b + c/d = (ad + bc) / bd
+    //Arithmetic operators
     Rational operator+(const Rational& rhs) const
     {
         return Rational(
@@ -28,7 +44,6 @@ public:
         );
     }
 
-    // a/b - c/d = (ad - bc) / bd
     Rational operator-(const Rational& rhs) const
     {
         return Rational(
@@ -47,9 +62,8 @@ public:
 
     Rational operator/(const Rational& rhs) const
     {
-        if (rhs.num_ == 0) {
-            throw std::invalid_argument("Division by zero rational");
-        }
+        if (rhs.num_ == 0)
+            throw std::invalid_argument("Division by zero rational.");
 
         return Rational(
             num_ * rhs.den_,
@@ -57,6 +71,7 @@ public:
         );
     }
 
+    //Relational/equality operators
     bool operator==(const Rational& rhs) const
     {
         return num_ == rhs.num_ && den_ == rhs.den_;
@@ -69,7 +84,6 @@ public:
 
     bool operator<(const Rational& rhs) const
     {
-        // a/b < c/d  <=>  a*d < c*b
         return num_ * rhs.den_ < rhs.num_ * den_;
     }
 
@@ -91,31 +105,51 @@ public:
 private:
     T num_;
     T den_;
-
-    static T gcd(T a, T b)
-    {
-        if (a < 0) a = -a;
-        if (b < 0) b = -b;
-
-        while (b != 0) {
-            T t = b;
-            b = a % b;
-            a = t;
-        }
-
-        return (a == 0 ? 1 : a);
-    }
-
-    void normalize()
-    {
-        if (den_ < 0) {
-            num_ = -num_;
-            den_ = -den_;
-        }
-
-        T g = gcd(num_, den_);
-        num_ /= g;
-        den_ /= g;
-    }
 };
 
+//Stream operators
+template<typename T>
+std::ostream& operator<<(std::ostream& os, const Rational<T>& r)
+{
+    return os << r.numerator() << '/' << r.denominator();
+}
+
+template<typename T>
+std::istream& operator>>(std::istream& is, Rational<T>& r)
+{
+    T n, d;
+    char slash;
+    if (is >> n >> slash >> d && slash == '/') {
+        r = Rational<T>(n, d);
+    }
+    else {
+        is.setstate(std::ios::failbit);
+    }
+    return is;
+}
+
+int main()
+{
+    Rational<> r1(1, 2);   // 1/2
+    Rational<> r2(3, 4);   // 3/4
+
+    Rational<> sum = r1 + r2;
+    Rational<> diff = r1 - r2;
+    Rational<> prod = r1 * r2;
+    Rational<> quot = r1 / r2;
+
+    std::cout << "r1   = " << r1 << std::endl;
+    std::cout << "r2   = " << r2 << std::endl;
+    std::cout << "sum  = " << sum << std::endl;
+    std::cout << "diff = " << diff << std::endl;
+    std::cout << "prod = " << prod << std::endl;
+    std::cout << "quot = " << quot << std::endl;
+
+    // Relational tests
+    std::cout << std::boolalpha;
+    std::cout << "r1 == r2 : " << (r1 == r2) << std::endl;
+    std::cout << "r1 < r2  : " << (r1 < r2) << std::endl;
+    std::cout << "r1 > r2  : " << (r1 > r2) << std::endl;
+
+    return 0;
+}
